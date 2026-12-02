@@ -9,6 +9,15 @@ pip install -r requirements.txt
 python simulate-video-learning-events.py
 ```
 
+## Simulate `LiteracyAssessmentEvent`s
+
+Simulates `PHONEMIC_AWARENESS` assessments from `ai.elimu.soundcards` and `ai.elimu.visemes` for three students (with an average of 40%, 50% and 60% correct responses), and uploads the events to each language's server (`eng.elimu.ai`, `hin.elimu.ai`, etc.).
+
+```python
+pip install -r requirements.txt
+python simulate-literacy-assessment-events.py
+```
+
 ---
 
 <p align="center">
