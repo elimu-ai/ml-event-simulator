@@ -39,8 +39,8 @@ window_start_ms = int(datetime.combine(today.date(), time(9, 0)).timestamp() * 1
 window_end_ms = window_start_ms + 1_000 * 60 * 60
 
 # Random number of events per student per day
-min_events_per_day = 50
-max_events_per_day = 100
+min_events_per_day = 0
+max_events_per_day = 80
 
 
 def simulate_literacy_assessment_events(android_id, avg_percentage_correct, sounds_df: pandas.DataFrame):
@@ -105,6 +105,9 @@ for language_code in language_codes:
         print(basename(__file__), f'avg_percentage_correct: {avg_percentage_correct}%')
 
         literacy_assessment_events = simulate_literacy_assessment_events(android_id, avg_percentage_correct, sounds_df)
+        if (len(literacy_assessment_events) == 0):
+            print(basename(__file__), 'Zero events. Skipping CSV export and upload.')
+            continue
         literacy_assessment_events_df = pandas.DataFrame(literacy_assessment_events)
 
         # Export to CSV
