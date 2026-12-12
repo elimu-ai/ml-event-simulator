@@ -36,3 +36,7 @@ jobs:
     - name: Simulate VideoLearningEvents
       run: |
         python simulate-video-learning-events.py
+
+    - name: Simulate LiteracyAssessmentEvents
+      run: |
+        python simulate-literacy-assessment-events.py
