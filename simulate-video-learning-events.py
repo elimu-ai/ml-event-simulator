@@ -3,7 +3,8 @@ import os
 from os.path import basename
 import pandas
 import random
-import requests
+
+from event_upload import upload_csv
 
 language_codes = ['ENG', 'HIN', 'TGL', 'THA', 'VIE']
 print(basename(__file__), f'language_codes: {language_codes}')
@@ -137,7 +138,5 @@ for language_code in language_codes:
         # Upload to webapp's REST API
         endpoint_url = f'{rest_url}/analytics/video-learning-events/csv'
         print(basename(__file__), f'endpoint_url: {endpoint_url}')
-        with open(csv_path, 'r') as file:
-            files = {'file': file}
-            response = requests.post(endpoint_url, files=files)
-            print(basename(__file__), f'response: {response}')
+        response = upload_csv(endpoint_url, csv_path)
+        print(basename(__file__), f'response: {response}')
