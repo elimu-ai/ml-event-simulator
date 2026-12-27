@@ -139,5 +139,10 @@ for language_code in language_codes:
         print(basename(__file__), f'endpoint_url: {endpoint_url}')
         with open(csv_path, 'r') as file:
             files = {'file': file}
-            response = requests.post(endpoint_url, files=files)
+            response = requests.post(endpoint_url, files=files, allow_redirects=False)
             print(basename(__file__), f'response: {response}')
+            if response.status_code != requests.codes.ok:
+                raise requests.HTTPError(
+                    f'CSV upload to {endpoint_url} returned HTTP {response.status_code}, expected 200 OK',
+                    response=response,
+                )
