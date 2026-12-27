@@ -18,6 +18,15 @@ pip install -r requirements.txt
 python simulate-literacy-assessment-events.py
 ```
 
+## Simulate `NumeracyAssessmentEvent`s
+
+Simulates `ORAL_COUNTING` assessments from `ai.elimu.launcher` for three students (with an average of 40%, 50% and 60% correct responses), and uploads the events to each language's server (`eng.elimu.ai`, `hin.elimu.ai`, etc.).
+
+```python
+pip install -r requirements.txt
+python simulate-numeracy-assessment-events.py
+```
+
 ---
 
 <p align="center">
